@@ -1,0 +1,360 @@
+حلو قوي — هقدملك وصف طويل، دقيق، قابل للتنفيذ تقدرِ تلصقيه في Replit أو أي أداة AI ويبني لك الكود مباشرة. هيوضح كل صفحة، البنية، ملفات الصور/الفيديو، سلوك الجافاسكربت، طريقة الإدخال للمعلمة، ونموذج بيانات جاهز (JSON/projects.js) مع مثال مُعبّى بمشروع سلمى (بالرابط اللي بعتِيه).
+
+وصف المشروع الكامل (مفصّل وجاهز للـ AI)
+
+اسم المشروع: معرض مشاريع الطالبات — موقع أنثوي لعرض مشاريع الطالبات مع صفحة خاصة للمعلمة لإضافة/حذف المشاريع.
+
+الهدف: منصة بسيطة، أنثوية، ومتجاوبة لعرض مشاريع طالبات المدرسة. كل مشروع يعرض: عنوان، اسم الطالبة، الصف، وصف اختياري، غلاف (صورة)، معرض صور (1–5 صور)، فيديوهات (0–2 فيديو). المعلمة هي الوحيدة اللي تقدر تضيف أو تحذف مشاريع عبر صفحة محمية بكلمة مرور بسيطة (client-side).
+
+
+---
+
+المتطلبات الوظيفية (Functional)
+
+1. صفحات منفصلة (ملفات HTML مستقلة):
+
+index.html → الصفحة الرئيسية/عن الموقع/قصة نجاح موجزة/مربع عرض المشاريع.
+
+projects.html → صفحة تعرض كل المشاريع في شبكة (grid). كل مشروع كارد قابل للضغط ويفتح صفحة المشروع.
+
+projectX.html (اختياري) → صفحة مفصلة لكل مشروع أو مجرد مودال (اختياري).
+
+contact.html → صفحة “تواصلي معنا” فيها النص التحفيزي ورقم الأستاذة شيخة.
+
+teacher.html → صفحة المعلمة (مطلوبة كلمة مرور: oman2025w) فيها فورم لإضافة مشروع وواجهة لحذف المشاريع.
+
+style.css → ملف ستايل مشترك.
+
+projects.js أو projects.json → ملف بيانات المشاريع (تقدر تعدّليه في المحرر فقط).
+
+
+
+2. التعديلات والتخزين:
+
+عند إضافة مشروع من teacher.html يخزن كائن المشروع في localStorage تحت مفتاح teacher_projects_v1.
+
+projects.html وindex.html يقرؤون projects.js أولًا (قيم ثابتة) ثم يحمّلوا إضافات localStorage ليعرضوا أحدث المشاريع.
+
+المعلمة تقدر تمسح مشروع واحد أو تمسح الكل (حذف من localStorage).
+
+
+
+3. إدارة الملفات الوسائطية:
+
+أثناء التطوير على Replit، حطي الصور والفيديو في مجلدات images/ وvideos/.
+
+لو الصورة على Google Drive استخدمي رابط مباشر بصيغة: https://drive.google.com/uc?export=view&id=YOUR_ID (بس تأكدي المشاركة للعامة).
+
+يفضّل استخدام روابط محلية في Replit أثناء التطوير لتفادي مشاكل CORS.
+
+
+
+4. متجاوب (responsive):
+
+grid للمشاريع: repeat(auto-fit, minmax(250px, 1fr)).
+
+صور تغطي المساحة object-fit: cover; مع height ثابت لكل كارد على المكتَب وجوال أصغر.
+
+
+
+5. سهولة التعديل:
+
+كل المشاريع معرفة في projects.js كمصفوفة، سهلة التعديل عبر محرر الأكواد دون لمس ملفات HTML.
+
+
+
+
+
+---
+
+المحتوى النصّي التحفيزي (انسخي كامل كما هو — يوضع في contact.html و/أو index)
+
+🌟✨ فرصة لعرض مشاريعكِ المميزة! ✨🌟
+
+📣 هل لديكِ مشروع صغير مبدع مثل:
+🎨 تصميم بوسترات وفيديوهات
+🍪 إنتاج كوكيز أو حلويات
+💎 صناعة أساور وإكسسوارات
+💄 منتجات تجميلية أو غيرها
+
+📌 شاركي إبداعكِ معنا!
+
+🖼️ صور ونماذج من المنتج/الخدمة: (ترسل الصور على الخاص )
+
+📍 ملاحظة: سيتم عرض الإعلان في موقع المشاريع الطلابية ليتعرف الجميع على أعمالكِ الرائعة!
+📩 التواصل مع أخصائية التوجيه المهني: الأستاذة شيخة الوردي
+
+✨ لا تفوتي الفرصة وكوني جزءاً من رائدات الأعمال الصغيرات في مدرستنا!
+
+
+---
+
+بنية الملفات المقترحة (Folder layout)
+
+project-root/
+│
+├─ index.html
+├─ projects.html
+├─ project1.html  (اختياري — أو اعملي مودال بدلاً من صفحة)
+├─ contact.html
+├─ teacher.html
+├─ style.css
+├─ projects.js     <-- ملف بيانات (json أو js)
+├─ images/
+│   ├─ p1.jpg
+│   ├─ p1-1.jpg
+│   └─ ...
+└─ videos/
+    ├─ p1-1.mp4
+    └─ ...
+
+
+---
+
+صيغة بيانات المشروع (projects.js) — ممتازة للـ Replit/AI
+
+انسخي هذا الملف projects.js في المشروع، وAI هيقرأه أو يمكنك التعديل فيه:
+
+// projects.js
+// مصفوفة مشاريع، عدّلي أو أضيفي عناصر هنا.
+const projects = [
+  {
+    id: "p1",
+    title: "صناعة الكوكيز",
+    student: "سلمى بنت سليم الشكيلية",
+    grade: "12/4",
+    contact: "99219765",
+    description: "كوكيز منزلي بنكهية مميزة وتغليف جذاب، مناسب للهدايا والمناسبات.",
+    cover: "https://drive.google.com/uc?export=view&id=1avGUAiD2rkPhqF290BOab1Jhm3o-mrCj", // الرابط اللي أعطتيه
+    images: [
+      "images/p1-1.jpg",
+      "images/p1-2.jpg"
+    ],
+    videos: [
+      // يمكن تركها فارغة أو وضع رابط mp4
+    ]
+  },
+
+  // مثال مشاريع فارغة جاهزة للنسخ والتعديل
+  { id:"p2", title:"عنوان المشروع", student:"اسم الطالبة", grade:"", contact:"", description:"", cover:"images/p2.jpg", images:[], videos:[] },
+  { id:"p3", title:"", student:"", grade:"", contact:"", description:"", cover:"images/p3.jpg", images:[], videos:[] },
+  { id:"p4", title:"", student:"", grade:"", contact:"", description:"", cover:"images/p4.jpg", images:[], videos:[] },
+  { id:"p5", title:"", student:"", grade:"", contact:"", description:"", cover:"images/p5.jpg", images:[], videos:[] },
+  { id:"p6", title:"", student:"", grade:"", contact:"", description:"", cover:"images/p6.jpg", images:[], videos:[] },
+  { id:"p7", title:"", student:"", grade:"", contact:"", description:"", cover:"images/p7.jpg", images:[], videos:[] },
+  { id:"p8", title:"", student:"", grade:"", contact:"", description:"", cover:"images/p8.jpg", images:[], videos:[] },
+  { id:"p9", title:"", student:"", grade:"", contact:"", description:"", cover:"images/p9.jpg", images:[], videos:[] }
+];
+
+// تصدير للموقع إن احتجتيه
+// إذا تعملين بدون bundler، حطي هذا السطر:
+// window.projects = projects;
+window.projects = projects;
+
+
+---
+
+مثال HTML جاهز لعرض المشاريع (جزء من projects.html)
+
+انسخي هذا الجزء داخل projects.html مكان عرض المشاريع. الكود يقرأ projects من projects.js ويعرض كروت متجاوبة، ويقوم بقراءة إضافات localStorage ليعرض مشاريع المعلمة المضافة ديناميكيًا:
+
+<!-- ضمن body في projects.html -->
+<section class="container">
+  <h2>المشاريع المميزة</h2>
+  <div id="projectsGrid" class="projects"></div>
+</section>
+
+<script src="projects.js"></script>
+<script>
+  function loadStoredProjects(){
+    try {
+      const stored = JSON.parse(localStorage.getItem('teacher_projects_v1') || '[]');
+      return stored;
+    } catch(e){ return []; }
+  }
+
+  function buildCard(p){
+    const div = document.createElement('div'); div.className = 'project-card';
+    div.innerHTML = `
+      <a href="project_${p.id}.html" style="text-decoration:none;color:inherit">
+        <img src="${p.cover || ''}" alt="${p.title}" />
+        <h3>${p.title || ''}</h3>
+        <p>الطالبة: ${p.student || ''} ${p.grade ? '- ' + p.grade : ''}</p>
+      </a>
+    `;
+    return div;
+  }
+
+  function renderAll(){
+    const grid = document.getElementById('projectsGrid');
+    grid.innerHTML = '';
+    const base = window.projects || [];
+    base.forEach(p => grid.appendChild(buildCard(p)));
+    const stored = loadStoredProjects();
+    stored.forEach(p => grid.insertBefore(buildCard(p), grid.firstChild)); // عرض المشاريع المضافة أولًا
+  }
+
+  document.addEventListener('DOMContentLoaded', renderAll);
+</script>
+
+
+---
+
+صفحة المعلمة (teacher.html) — سلوك وشفرة أساسية (client-side)
+
+كلمة المرور: oman2025w (تتحقق على المتصفح قبل إظهار الفورم).
+
+<!-- teacher.html (مهم: ضع هذا الملف) -->
+<!DOCTYPE html>
+<html lang="ar">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المعلمة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authBox">
+    <h2>دخول المعلمة</h2>
+    <input id="pw" type="password" placeholder="كلمة المرور">
+    <button id="loginBtn">دخول</button>
+  </div>
+
+  <div id="mainBox" style="display:none">
+    <h2>أضف مشروع جديد</h2>
+    <input id="title" placeholder="عنوان المشروع">
+    <input id="student" placeholder="اسم الطالبة">
+    <input id="grade" placeholder="الصف">
+    <input id="contact" placeholder="رقم التواصل">
+    <textarea id="desc" placeholder="وصف المشروع"></textarea>
+
+    <label>غلاف (image)</label><input id="coverFile" type="file" accept="image/*">
+    <label>صور (اختياري، متعدد)</label><input id="imagesFiles" type="file" accept="image/*" multiple>
+    <label>فيديوهات (اختياري، متعدد)</label><input id="videosFiles" type="file" accept="video/*" multiple>
+
+    <button id="addBtn">أضف المشروع</button>
+
+    <h3>قائمة مشاريعك</h3>
+    <div id="list"></div>
+  </div>
+
+<script>
+const PASSWORD = 'oman2025w';
+document.getElementById('loginBtn').onclick = ()=> {
+  if(document.getElementById('pw').value === PASSWORD){
+    document.getElementById('authBox').style.display='none';
+    document.getElementById('mainBox').style.display='block';
+    loadList();
+  } else alert('كلمة المرور خاطئة');
+};
+
+function fileToDataUrl(file){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=> res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+document.getElementById('addBtn').onclick = async ()=>{
+  const title = document.getElementById('title').value.trim();
+  const student = document.getElementById('student').value.trim();
+  if(!title || !student) return alert('عبي العنوان واسم الطالبة');
+  const grade = document.getElementById('grade').value;
+  const contact = document.getElementById('contact').value;
+  const desc = document.getElementById('desc').value;
+  const coverFile = document.getElementById('coverFile').files[0];
+  const imagesFiles = Array.from(document.getElementById('imagesFiles').files || []);
+  const videosFiles = Array.from(document.getElementById('videosFiles').files || []);
+
+  const cover = coverFile ? await fileToDataUrl(coverFile) : '';
+  const images = [];
+  for(const f of imagesFiles) images.push(await fileToDataUrl(f));
+  const videos = [];
+  for(const v of videosFiles) videos.push(await fileToDataUrl(v));
+
+  const item = { id: 'u' + Date.now(), title, student, grade, contact, description: desc, cover, images, videos };
+  const arr = JSON.parse(localStorage.getItem('teacher_projects_v1')||'[]');
+  arr.unshift(item);
+  localStorage.setItem('teacher_projects_v1', JSON.stringify(arr));
+  alert('تم إضافة المشروع محليًا');
+  loadList();
+};
+
+function loadList(){
+  const arr = JSON.parse(localStorage.getItem('teacher_projects_v1')||'[]');
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  arr.forEach(it=>{
+    const d = document.createElement('div');
+    d.innerHTML = `<strong>${it.title}</strong> — ${it.student} <button onclick="removeItem('${it.id}')">حذف</button>`;
+    list.appendChild(d);
+  });
+}
+window.removeItem = function(id){
+  let arr = JSON.parse(localStorage.getItem('teacher_projects_v1')||'[]');
+  arr = arr.filter(x=>x.id !== id);
+  localStorage.setItem('teacher_projects_v1', JSON.stringify(arr));
+  loadList();
+};
+</script>
+</body>
+</html>
+
+> ملاحظة: هذا الحل يخزن الوسائط (صور/فيديو) في localStorage بصيغة data: (base64). مناسب للتطوير أو موقع صغير؛ لو تبغين مشاركة للعلن ومستدامة، لازم ترفعي الوسائط لسيرفر (Storage) أو Supabase/Firebase ثم تضعي روابطها.
+
+
+
+
+---
+
+إعدادات SEO وmeta tags (انسخي في <head>)
+
+<meta name="description" content="منصة أنثوية لعرض مشاريع الطالبات: صور، فيديو، وصف، وصفة تواصل مع أخصائية التوجيه المهني." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="معرض مشاريع الطالبات" />
+<meta property="og:description" content="عرض مشاريع الطالبات المميزة - تواصلي معنا لإضافة مشروعك." />
+
+
+---
+
+خطوات سريعة على Replit (تطبيق عملي)
+
+1. افتحي Replit → New Repl → HTML, CSS, JS.
+
+
+2. انسخي الملفات: index.html, projects.html, teacher.html, contact.html, style.css, projects.js.
+
+
+3. ارفعي صورك داخل مجلد images/ على Replit (Drag & Drop).
+
+
+4. شغلي Preview وشوفي النتيجة.
+
+
+5. لا تنسي تعديل projects.js لتضعي روابط الصور المحلية images/....
+
+
+
+نشر بسيط عبر Netlify
+
+جمعي كل الملفات في مجلد واحد (index.html + باقي الصفحات + assets).
+
+ادخلي Netlify → Sites → Drag & Drop your folder → نشر.
+
+أو استخدمي GitHub + Netlify automatic deploy.
+
+
+
+---
+
+نصائح أخيرة تقنية وجمالية
+
+احفظي أسماء الملفات بدون مسافات، استخدمي - أو _.
+
+استخدمي صور بحجم مناسب (مثلاً 1200px عرض لغلاف) لتسرّع التحميل.
+
+اختبري الصفحة على هاتف وبعدين لابتوب.
+
+لو بغيتي حماية أفضل للمعلمة استخدمي Firebase Auth أو Supabase Auth لاحقًا.
+
+لو حابة أعمل لك أتمتة رفع الوسائط (Supabase Storage) أقدر أكتب لك سكربت جاهز.
