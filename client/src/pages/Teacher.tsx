@@ -19,7 +19,14 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, Plus, Trash2, Image as ImageIcon, Video, Eye } from "lucide-react";
-import { fileToBase64 } from "@/lib/localStorage";
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 const loginSchema = z.object({
   password: z.string().min(1, "الرجاء إدخال كلمة المرور"),
@@ -67,7 +74,8 @@ export default function Teacher() {
 
   const validatePasswordMutation = useMutation({
     mutationFn: async (password: string) => {
-      const result = await apiRequest<{ valid: boolean }>("POST", "/api/teacher/validate", { password });
+      const response = await apiRequest("POST", "/api/teacher/validate", { password });
+      const result = await response.json();
       return result;
     },
   });
