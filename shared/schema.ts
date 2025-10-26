@@ -52,4 +52,15 @@ export const baseProjects: Project[] = [
     images: [],
     videos: [],
   },
+  {
+    id: "p2",
+    title: "صابونية التفتيح",
+    student: "الوافي الحديدي",
+    grade: "حادي عشر ثاني",
+    contact: "79334700",
+    description: "مشروع صابونية التفتيح - منتج طبيعي للعناية بالبشرة.",
+    cover: "@assets/WhatsApp Image 2025-10-09 at 10.37.24 AM_1761505058353.jpeg",
+    images: ["@assets/WhatsApp Image 2025-10-09 at 10.37.23 AM (1)_1761505066078.jpeg"],
+    videos: ["@assets/WhatsApp Video 2025-10-09 at 10.37.23 AM_1761505058354.mp4"],
+  },
 ];
