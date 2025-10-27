@@ -110,9 +110,9 @@ export default function Contact() {
                 <Mail className="w-5 h-5" />
                 <span>يمكنك إرسال صور مشروعك والتفاصيل عبر البريد الإلكتروني</span>
               </div>
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <Phone className="w-5 h-5" />
-                <span>أو التواصل المباشر عبر الهاتف</span>
+              <div className="flex items-center gap-3 text-foreground">
+                <Phone className="w-5 h-5 text-primary" />
+                <span className="font-semibold text-lg" data-testid="text-teacher-phone">99219765</span>
               </div>
             </div>
 
